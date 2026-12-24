@@ -155,7 +155,22 @@ def solve_one(U, masks):
 
 
 def main():
-    data = list(map(int, sys.stdin.buffer.read().split()))
+    # Graders: read the only /input/<id>.in, write /output/<id>.out.
+    # Locally (no /input file) fall back to stdin/stdout for the sample check.
+    import os
+    in_path = out_path = None
+    try:
+        names = [n for n in os.listdir("/input") if n.endswith(".in")]
+    except OSError:
+        names = []
+    if names:
+        in_path = os.path.join("/input", names[0])
+        out_path = os.path.join("/output", names[0][:-3] + ".out")
+        with open(in_path, "rb") as f:
+            raw = f.read()
+    else:
+        raw = sys.stdin.buffer.read()
+    data = list(map(int, raw.split()))
     if not data:
         return
     it = iter(data)
@@ -174,7 +189,13 @@ def main():
                 m |= 1 << next(it)
             masks.append(m)
         out.append(str(solve_one(U, masks)))
-    sys.stdout.write("\n".join(out) + ("\n" if out else ""))
+    text = "\n".join(out) + ("\n" if out else "")
+    if out_path:
+        os.makedirs("/output", exist_ok=True)
+        with open(out_path, "w") as f:
+            f.write(text)
+    else:
+        sys.stdout.write(text)
 
 
 if __name__ == "__main__":

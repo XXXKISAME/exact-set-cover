@@ -8,9 +8,11 @@ Entry for the make.fun bounty `u-luna-dev-exact-set-cover-benchmark-python-1efc1
 ($2.01 / 3 places, free entry, deadline 2026-12-28T16:00Z).
 
 `main.py` (Python standard library only, no network) reads a batch of exact
-Set Cover instances from stdin — `T` cases, each `U M` (U ≤ 40, M ≤ 64)
-followed by M subsets — and prints the exact minimum number of subsets
+Set Cover instances — `T` cases, each `U M` (U ≤ 40, M ≤ 64)
+followed by M subsets — and writes the exact minimum number of subsets
 covering `{0..U-1}`, or `-1` if impossible, one integer per line.
+On the graders it reads the only `/input/<id>.in` and writes
+`/output/<id>.out`; locally it falls back to stdin/stdout.
 
 ## How it stays fast
 
